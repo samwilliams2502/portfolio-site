@@ -27,7 +27,8 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
   - Linked as a source in a TriplePundit article (June 2026)
   - Listed in Refdesk.ca sources alongside The Globe and Mail, CBC and The Walrus
 - Do not mention the University of Calgary anywhere on the site. It was removed by choice.
-- The weekly series name is still the placeholder "[Series name]" until Samuel confirms it.
+- The weekly series is called **Base Case**. Its Substack is exactly `https://basecases.substack.com/` (subscribe page: `https://basecases.substack.com/subscribe`). Use that exact URL for every Substack link. "Base Case" is linked in the footer of every page.
+- The Weekly series page description is Samuel's own words: "A weekly political risk brief: one development, what it means, and a forecast I'm held to." Don't reword it.
 
 ### Forecast data
 - Sample forecast data (`data/sample-forecasts.csv`) is for **local preview only**. `js/scorecard.js` loads it only on localhost, and the file is git-ignored.

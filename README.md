@@ -34,8 +34,8 @@ Open `index.html`. The intro and the bio are marked with comments (`<!-- INTRO -
 3. Write the date as YEAR-MONTH-DAY. Keep the quote marks and the comma at the end.
 4. Save the file. The newest 12 briefs show automatically, newest first.
 
-### Name the series
-Replace `[Series name]` in `briefs.html` (it appears three times: the `<title>`, the description and the heading).
+### The series name
+The weekly series is called **Base Case** (https://basecases.substack.com/). If you ever rename it, change it in `briefs.html` (title, description and heading), the home page, the scorecard page and the footer of every page.
 
 ### Update your CV
 Save the new PDF as `files/Samuel_Williams_CV.pdf`, replacing the old one. Keep the same file name so the download link still works.
