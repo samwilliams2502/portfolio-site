@@ -4,7 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Williams | Politics &amp; International Relations</title>
-  <meta name="description" content="Samuel C. Williams, University of Bath: Politics and International Relations student writing on political and regulatory change, with a public forecast record.">
+  <meta name="description" content="Samuel C. Williams, University of Bath: Politics and International Relations student writing on political and regulatory risk. Public forecast record.">
+  <link rel="canonical" href="https://samuelcwilliams.co.uk/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Williams">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Samuel Williams | Politics &amp; International Relations">
+  <meta property="og:description" content="Samuel C. Williams, University of Bath: Politics and International Relations student writing on political and regulatory risk. Public forecast record.">
+  <meta property="og:url" content="https://samuelcwilliams.co.uk/">
+  <meta property="og:image" content="https://samuelcwilliams.co.uk/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Samuel Williams: political and regulatory risk analysis, University of Bath">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Samuel Williams | Politics &amp; International Relations">
+  <meta name="twitter:description" content="Samuel C. Williams, University of Bath: Politics and International Relations student writing on political and regulatory risk. Public forecast record.">
+  <meta name="twitter:image" content="https://samuelcwilliams.co.uk/images/og-card.png">
+  <meta name="twitter:image:alt" content="Samuel Williams: political and regulatory risk analysis, University of Bath">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
@@ -47,7 +63,8 @@
   <header class="masthead">
     <div class="container masthead-inner">
       <div class="brand">
-        <a class="site-name" href="index.html">Samuel Williams</a>
+        <!-- Home page only: the name is the page's single <h1>. Other pages keep a plain link here. -->
+        <h1 class="site-name-heading"><a class="site-name" href="index.html">Samuel Williams</a></h1>
         <p class="site-subtitle">Politics &amp; International Relations, University of Bath</p>
       </div>
       <nav class="site-nav" aria-label="Main">
@@ -64,16 +81,14 @@
   </header>
 
   <main class="container">
-    <h1 class="visually-hidden">Samuel Williams</h1>
-
     <!-- INTRO: Samuel's own wording. Do not reword. -->
     <div class="measure">
       <p class="lede">I'm a second-year Politics and International Relations student at the University of Bath, looking for a placement year in 2027/28. I'm interested in how political and regulatory change affects the organisations that have to deal with it, and I write about it regularly. My analysis of Alberta separatism was published by Geopolitical Monitor and picked up by several outlets.</p>
     </div>
 
     <section class="section measure" aria-labelledby="featured-heading">
-      <p class="kicker">Published analysis</p>
-      <h2 id="featured-heading">Featured publication</h2>
+      <h2 class="kicker" id="featured-heading">Published analysis</h2>
+      <p class="section-title">Featured publication</p>
 
       <article class="panel panel-featured">
         <h3><a href="https://www.geopoliticalmonitor.com/wexit-assessing-the-political-risk-of-alberta-separatism/">Wexit: Assessing the Political Risk of Alberta Separatism</a></h3>
@@ -93,9 +108,16 @@
     </section>
 
     <section class="section measure" aria-labelledby="record-heading">
-      <p class="kicker">Forecast record</p>
-      <h2 id="record-heading">Forecast scorecard</h2>
+      <h2 class="kicker" id="record-heading">Forecast record</h2>
+      <p class="section-title">Forecast scorecard</p>
       <p>I keep a public record of the forecasts I make in <a href="briefs.html">Base Case</a>, my weekly brief, and score them once they resolve. <a href="scorecard.html">See the forecast scorecard</a>.</p>
+      <!-- Filled in automatically from the live forecast sheet by js/scorecard.js. No numbers are typed by hand. -->
+      <p class="record-line" id="record-line">Each forecast is scored with the Brier score and hit rate once it resolves.</p>
+    </section>
+
+    <section class="section measure" aria-labelledby="tools-heading">
+      <h2 class="kicker" id="tools-heading">Tools</h2>
+      <p>I've also built three small tools: one that finds, summarises and cites academic sources, quiz pages for exam revision, and a placement scout that runs my placement search each morning. <a href="tools.html">See the tools</a>.</p>
     </section>
 
     <section class="section measure" aria-labelledby="about-heading">
@@ -104,7 +126,11 @@
       <!-- BIO: Samuel's own wording. Do not reword. -->
       <p>I'm in my second year of a BSc in Politics and International Relations at Bath, with a placement year in 2027/28. The most useful thing my degree has taught me is a way of working: reading a complicated situation, working out what is likely to happen next, and explaining it clearly to someone who has to act on it.</p>
       <p>My writing is where I practise that. In April 2026 Geopolitical Monitor published my assessment of Alberta separatism, and I now write a weekly risk brief. I log each forecast publicly, so my record can be checked rather than taken on trust.</p>
-      <p>Alongside my studies I work part-time in hospitality, and I've built a few small tools that automate parts of my research and admin. I'm looking for a placement where clear analysis and communication matter, whether that's in policy, the public sector, communications, operations, risk or a wider corporate team.</p>
+      <p>Alongside my studies I work part-time in hospitality, and I've built a few small tools that automate parts of my research and admin. I'm looking for a placement where clear analysis and communication matter, ideally in political or regulatory risk, but also in policy and government affairs, the public sector, communications, operations or a wider corporate team.</p>
+      <p class="cta">
+        <a class="button" href="files/Samuel_Williams_CV.pdf" download>Download my CV</a>
+        <a class="button button-secondary" href="mailto:samuelwilliams2502@gmail.com?subject=2027%2F28%20placement">Get in touch about a 2027/28 placement</a>
+      </p>
     </section>
   </main>
 
@@ -119,5 +145,7 @@
       <p>© 2026 Samuel Williams</p>
     </div>
   </footer>
+
+  <script src="js/scorecard.js"></script>
 </body>
 </html>

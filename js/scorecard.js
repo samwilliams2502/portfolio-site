@@ -197,12 +197,76 @@ var MIN_RESOLVED_FOR_HEADLINE = 10;
     document.getElementById(emptyId).hidden = items.length > 0;
   }
 
-  function render(forecasts) {
+  // Figures used by the summary block (scorecard page) and the one-line
+  // record on the home page. Everything is worked out from the sheet.
+  function summarise(forecasts) {
+    var resolved = forecasts.filter(function (f) { return f.outcome !== null; });
+    var called = resolved.filter(function (f) { return f.probability !== 0.5; });
+    var hits = called.filter(function (f) {
+      return (f.probability > 0.5 && f.outcome === 1) || (f.probability < 0.5 && f.outcome === 0);
+    });
+    var made = forecasts.map(function (f) { return f.made; }).filter(Boolean);
+    var ends = forecasts.map(function (f) { return f.resolveBy; }).filter(Boolean);
+    return {
+      total: forecasts.length,
+      resolved: resolved.length,
+      firstMade: made.length ? new Date(Math.min.apply(null, made)) : null,
+      lastResolveBy: ends.length ? new Date(Math.max.apply(null, ends)) : null,
+      brier: resolved.length ? resolved.reduce(function (s, f) { return s + Math.pow(f.probability - f.outcome, 2); }, 0) / resolved.length : null,
+      hits: hits.length,
+      called: called.length,
+      showScores: resolved.length >= MIN_RESOLVED_FOR_HEADLINE
+    };
+  }
+
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+
+  function monthYear(d) {
+    return d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  }
+
+  function renderSummary(s) {
+    var set = function (id, text) { var e = document.getElementById(id); if (e) e.textContent = text; };
+    set("sum-total", String(s.total));
+    set("sum-resolved", s.total ? s.resolved + " of " + s.total : "0");
+    set("sum-timeframe", s.total
+      ? "First made " + formatDate(s.firstMade) + "; latest resolution date " + formatDate(s.lastResolveBy)
+      : "No forecasts logged yet");
+    set("sum-accuracy", s.showScores
+      ? "Brier score " + s.brier.toFixed(3) + "; hit rate " + (s.called ? pct(s.hits / s.called) : "–") +
+        " (" + s.hits + " of " + s.called + ")"
+      : "Shown once " + MIN_RESOLVED_FOR_HEADLINE + " forecasts have resolved (currently " + s.resolved + " resolved)");
+  }
+
+  function renderHomeLine(s, isSample) {
+    var line = document.getElementById("record-line");
+    if (!line) return;
+    var text;
+    if (s.total === 0) {
+      text = "No forecasts logged yet. Each one is scored with the Brier score and hit rate once it resolves.";
+    } else {
+      text = plural(s.total, "forecast") + " logged" +
+        (s.firstMade ? " since " + monthYear(s.firstMade) : "") +
+        ", scored with the Brier score and hit rate. ";
+      text += s.showScores
+        ? "Current hit rate: " + (s.called ? pct(s.hits / s.called) : "–") + " across " + plural(s.called, "resolved forecast") + "."
+        : s.resolved + " resolved so far; the hit rate is shown from " + MIN_RESOLVED_FOR_HEADLINE + " resolved.";
+    }
+    if (isSample) text += " (Sample data, local preview only.)";
+    line.textContent = text;
+  }
+
+  function render(forecasts, isSample) {
+    var s = summarise(forecasts);
+    renderHomeLine(s, isSample);
+    if (!document.getElementById("headline")) return; // not the scorecard page
+
     var open = forecasts.filter(function (f) { return f.outcome === null; })
       .sort(function (a, b) { return (a.resolveBy || 0) - (b.resolveBy || 0); });
     var resolved = forecasts.filter(function (f) { return f.outcome !== null; })
       .sort(function (a, b) { return (b.resolveBy || 0) - (a.resolveBy || 0); });
 
+    renderSummary(s);
     renderHeadline(resolved, open);
     fillTable("open-table", "open-empty", open, false);
     fillTable("resolved-table", "resolved-empty", resolved, true);
@@ -210,6 +274,10 @@ var MIN_RESOLVED_FOR_HEADLINE = 10;
 
   function showError() {
     var box = document.getElementById("headline");
+    if (!box) return; // home page keeps its plain fallback line
+    ["sum-total", "sum-resolved", "sum-timeframe", "sum-accuracy"].forEach(function (id) {
+      document.getElementById(id).textContent = "Couldn't be loaded just now";
+    });
     box.innerHTML = "";
     box.appendChild(el("p", "notice", "The forecast data couldn't be loaded just now. Please try again later."));
     document.getElementById("open-empty").hidden = false;
@@ -226,14 +294,15 @@ var MIN_RESOLVED_FOR_HEADLINE = 10;
   var source = useSample ? SAMPLE_CSV_URL : FORECASTS_CSV_URL;
   load(source)
     .then(function (text) {
-      if (useSample) document.getElementById("sample-banner").hidden = false;
-      render(toForecasts(parseCSV(text)));
+      var banner = document.getElementById("sample-banner");
+      if (useSample && banner) banner.hidden = false;
+      render(toForecasts(parseCSV(text)), useSample);
     })
     .catch(function () {
       // If the sample file is missing locally, fall back to the live source.
       if (useSample) {
         return load(FORECASTS_CSV_URL).then(function (text) {
-          render(toForecasts(parseCSV(text)));
+          render(toForecasts(parseCSV(text)), false);
         });
       }
       throw new Error("load failed");

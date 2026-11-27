@@ -104,6 +104,13 @@ body {
   text-decoration: none;
 }
 
+/* Home page only: the name in the header is the <h1>, but looks the same */
+.site-name-heading {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.2;
+}
+
 .site-subtitle {
   margin: 0.2rem 0 0;
   font-family: var(--sans);
@@ -167,6 +174,17 @@ p { margin: 0 0 1.15rem; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold);
+}
+
+/* Home page: the section heading (h2) is the small kicker label, and the
+   larger title under it is a plain paragraph styled to look like an h2. */
+.section-title {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy);
 }
 
 /* Sections are separated by thin rules and generous space */
@@ -380,6 +398,67 @@ ul.plain li { margin-bottom: 0.5rem; }
 main p a.button { text-decoration: none; }
 .button:hover { background: #0c1528; text-decoration: none; }
 
+.button-secondary {
+  background: transparent;
+  color: var(--navy);
+}
+
+.button-secondary:hover { background: var(--panel); }
+
+/* Pair of buttons after the placement line on the home page */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Home page forecast record: one line of figures */
+.record-line {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scorecard page: summary block at the top */
+.summary-list {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-list div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.summary-list div:first-child { border-top: 0; padding-top: 0; }
+.summary-list div:last-child { padding-bottom: 0; }
+
+.summary-list dt {
+  padding-top: 0.2rem;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.summary-list dd {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.summary-list .figure {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--navy);
+}
+
 /* ---------- Footer band ---------- */
 
 .footband {
@@ -419,7 +498,8 @@ main p a.button { text-decoration: none; }
   .site-nav ul { gap: 0.3rem 1.1rem; }
   main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
   h1 { font-size: 32px; }
-  h2 { font-size: 23px; }
+  h2, .section-title { font-size: 23px; }
+  .summary-list div { grid-template-columns: 1fr; }
   .lede { font-size: 1.2rem; }
   .section { margin-top: 2.5rem; padding-top: 2.25rem; }
   .panel { padding: 1.25rem 1.2rem; }
