@@ -15,7 +15,7 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 - The name is **Samuel Williams** everywhere on the site: header, page titles, footer and metadata.
 - Exceptions:
   - The byline on the Published work page stays **"By Sam Williams"**, exactly as it appears in the Geopolitical Monitor article.
-  - The schema.org Person JSON-LD in `index.html` uses `name` **"Samuel C. Williams"** and `alternateName` **"Sam Williams"**, and the home page meta description starts **"Samuel C. Williams, University of Bath"**. These are for search engines; keep them.
+  - The schema.org JSON-LD in `index.html` (a Person, plus the Wexit Article with that Person as author) uses `name` **"Samuel C. Williams"** and `alternateName` **"Sam Williams"**, and the home page meta description starts **"Samuel C. Williams, University of Bath"**. These are for search engines; keep them.
 
 ### Wording
 - **UK English spelling throughout** (organisation, analyse, summarise, centre, programme, colour, practise as a verb, licence as a noun). Don't change proper names, publication names, article titles or quoted text.
