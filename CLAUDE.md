@@ -81,7 +81,7 @@ General
 ## Layout
 - `index.html`: home (intro, featured Wexit panel, scorecard link, bio)
 - `published.html`, `briefs.html`, `scorecard.html`, `tools.html`, `cv.html`
-- `js/briefs.js`: hand-edited list of Substack briefs (Substack's feed can't be read from the browser)
+- `briefs.html`: the list of Substack briefs is hand-written static HTML (no JavaScript), so crawlers that don't run JavaScript can read it. Substack's feed can't be read from the browser.
 - `js/scorecard.js`, `data/forecasts.csv`, `data/sample-forecasts.csv` (local only)
 - `fonts/`: self-hosted woff2 files plus their OFL licences
 - `sitemap.xml` and `robots.txt`: for Google Search Console. If a page is added, removed or renamed, update `sitemap.xml` too and bump its `lastmod` dates.

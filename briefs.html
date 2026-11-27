@@ -58,10 +58,22 @@
     <section class="section measure" aria-labelledby="latest-heading">
       <p class="kicker">Latest briefs</p>
       <h2 id="latest-heading">Recent issues</h2>
-      <!-- The list below is filled in from js/briefs.js. Add new briefs there. -->
-      <ul class="dated-list" id="brief-list"></ul>
-      <p id="brief-empty" class="muted" hidden>The first brief is coming soon. <a href="https://basecases.substack.com/subscribe">Subscribe on Substack</a> to get it when it's published.</p>
-      <noscript><p>See all briefs on <a href="https://basecases.substack.com/">Substack</a>.</p></noscript>
+      <!--
+        ADD A BRIEF: copy the four lines below, paste them just under <ul class="dated-list">
+        (newest at the top), remove the <!- - and - -> markers around them, and fill them in.
+        The summary line is optional: one sentence on what the brief covers.
+        The "coming soon" line below the list disappears by itself once there's a brief.
+
+        <li>
+          <span class="date">3 December 2026</span>
+          <a href="https://basecases.substack.com/p/your-post">Title of the brief</a>
+          <p class="brief-summary">One sentence on what the brief covers.</p>
+        </li>
+      -->
+      <ul class="dated-list">
+      </ul>
+      <p class="muted brief-empty">The first brief is coming soon. <a href="https://basecases.substack.com/subscribe">Subscribe on Substack</a> to get it when it's published.</p>
+      <p class="muted">All issues are on <a href="https://basecases.substack.com/">Substack</a>.</p>
     </section>
   </main>
 
@@ -76,30 +88,5 @@
       <p>© 2026 Samuel Williams</p>
     </div>
   </footer>
-
-  <script src="js/briefs.js"></script>
-  <script>
-    // Shows the newest briefs first. You don't need to edit this part.
-    (function () {
-      var list = document.getElementById("brief-list");
-      var empty = document.getElementById("brief-empty");
-      var briefs = (window.BRIEFS || []).slice().sort(function (a, b) {
-        return b.date.localeCompare(a.date);
-      });
-      if (briefs.length === 0) { empty.hidden = false; return; }
-      briefs.slice(0, 12).forEach(function (b) {
-        var li = document.createElement("li");
-        var date = document.createElement("span");
-        date.className = "date";
-        date.textContent = new Date(b.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-        var a = document.createElement("a");
-        a.href = b.url;
-        a.textContent = b.title;
-        li.appendChild(date);
-        li.appendChild(a);
-        list.appendChild(li);
-      });
-    })();
-  </script>
 </body>
 </html>

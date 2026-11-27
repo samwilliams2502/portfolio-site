@@ -26,13 +26,13 @@ The scorecard shows **sample forecasts** on your computer so you can see how it 
 Open `index.html`. The intro and the bio are marked with comments (`<!-- INTRO -->`, `<!-- BIO -->`). Change the words between the `<p>` and `</p>` tags. Leave the tags themselves alone.
 
 ### Add a weekly brief
-1. Open `js/briefs.js`.
-2. Inside the square brackets, add a line like this:
-   ```js
-   { date: "2026-12-03", title: "Title of the brief", url: "https://basecases.substack.com/p/your-post" },
-   ```
-3. Write the date as YEAR-MONTH-DAY. Keep the quote marks and the comma at the end.
-4. Save the file. The newest 12 briefs show automatically, newest first.
+1. Open `briefs.html`.
+2. Find the comment that starts `ADD A BRIEF`. Copy the four lines from `<li>` to `</li>`.
+3. Paste them on a new line just under `<ul class="dated-list">`, so the newest brief is at the top.
+4. Fill in the date (e.g. `3 December 2026`), the Substack link and the title. The summary line is optional: one sentence on what the brief covers. Delete that line if you don't want it.
+5. Save the file. The "coming soon" line disappears by itself once there's a brief.
+
+The list is written straight into the page (not added by JavaScript) so that search engines and AI tools, which often don't run JavaScript, can read it.
 
 ### The series name
 The weekly series is called **Base Case** (https://basecases.substack.com/). If you ever rename it, change it in `briefs.html` (title, description and heading), the home page, the scorecard page and the footer of every page.

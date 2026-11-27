@@ -286,6 +286,15 @@ ul.plain li { margin-bottom: 0.5rem; }
 
 .dated-list li:first-child { border-top: 1px solid var(--line); }
 
+/* Weekly series: the "coming soon" line hides itself once a brief is listed */
+.dated-list:has(li) + .brief-empty { display: none; }
+
+.dated-list .brief-summary {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
 .dated-list .date {
   display: block;
   font-family: var(--sans);
