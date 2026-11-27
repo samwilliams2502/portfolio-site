@@ -13,7 +13,9 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 
 ### Name
 - The name is **Samuel Williams** everywhere on the site: header, page titles, footer and metadata.
-- One exception: the byline on the Published work page stays **"By Sam Williams"**, exactly as it appears in the Geopolitical Monitor article.
+- Exceptions:
+  - The byline on the Published work page stays **"By Sam Williams"**, exactly as it appears in the Geopolitical Monitor article.
+  - The schema.org Person JSON-LD in `index.html` uses `name` **"Samuel C. Williams"** and `alternateName` **"Sam Williams"**, and the home page meta description starts **"Samuel C. Williams, University of Bath"**. These are for search engines; keep them.
 
 ### Wording
 - **UK English spelling throughout** (organisation, analyse, summarise, centre, programme, colour, practise as a verb, licence as a noun). Don't change proper names, publication names, article titles or quoted text.
@@ -81,13 +83,14 @@ General
 - `js/briefs.js`: hand-edited list of Substack briefs (Substack's feed can't be read from the browser)
 - `js/scorecard.js`, `data/forecasts.csv`, `data/sample-forecasts.csv` (local only)
 - `fonts/`: self-hosted woff2 files plus their OFL licences
+- `sitemap.xml` and `robots.txt`: for Google Search Console. If a page is added, removed or renamed, update `sitemap.xml` too and bump its `lastmod` dates.
 
 ## Local preview
 `python -m http.server 8000` from the project root, then open http://localhost:8000. Add `?live` to scorecard.html to preview the live (non-sample) state.
 
 ## Checks before finishing any change
 - The only email is samuelwilliams2502@gmail.com, and there is no Bath address.
-- "Samuel Williams" everywhere, apart from the "By Sam Williams" byline on the Published work page.
+- "Samuel Williams" everywhere, apart from the "By Sam Williams" byline and the home page JSON-LD and meta description (see Name).
 - UK spelling throughout the site text.
 - No "AI workflows", no University of Calgary and no morning briefing anywhere in the site files.
 - Sample data is still local-only (`?live` shows "currently 0 resolved" unless real data is connected).
