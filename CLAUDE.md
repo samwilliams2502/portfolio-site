@@ -41,7 +41,7 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 All values live as CSS variables at the top of `css/style.css`.
 
 Colours
-- Page background: warm off-white `#F7F5F0`
+- Page background: warm off-white `#F2EFE7` (deepened from #F7F5F0 in Nov 2026 so it reads clearly as off-white, not white)
 - Body text: `#1E2430`
 - Primary: deep navy `#14213D` for the header band, footer band and headings
 - Accent: muted gold `#A8823A`, used sparingly for kicker labels, thin rules and the active nav underline. Never use it for large areas.

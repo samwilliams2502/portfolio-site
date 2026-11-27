@@ -32,7 +32,7 @@
 }
 
 :root {
-  --bg: #f7f5f0;          /* warm off-white page */
+  --bg: #f2efe7;          /* warm off-white page */
   --text: #1e2430;        /* body text */
   --navy: #14213d;        /* primary: header/footer bands, headings, links */
   --gold: #a8823a;        /* accent: kickers, thin rules, active nav. Never large areas */
