@@ -1,0 +1,7 @@
+# GitHub Pages settings. Keeps working notes out of the published site.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - .claude
+  - materials
+  - data/sample-forecasts.csv

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast scorecard | Samuel Williams</title>
+  <meta name="description" content="A public record of Samuel Williams's forecasts, scored with the Brier score and hit rate.">
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <a class="site-name" href="index.html">Samuel Williams</a>
+        <p class="site-subtitle">Politics &amp; International Relations, University of Bath</p>
+      </div>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="published.html">Published work</a></li>
+          <li><a href="briefs.html">Weekly series</a></li>
+          <li><a href="scorecard.html" aria-current="page">Scorecard</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="cv.html">CV &amp; contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="measure">
+      <p class="kicker">Forecast record</p>
+      <h1>Forecast scorecard</h1>
+      <p class="lede">Every forecast I make in my <a href="briefs.html">weekly brief</a> is recorded here with its probability and the date it resolves, then scored once the outcome is known.</p>
+
+      <div id="sample-banner" class="notice sample" hidden>
+        <strong>Sample data, local preview only.</strong> These forecasts are made up to show how the page works. The published site never loads them.
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="headline-heading">
+      <p class="kicker">Headline scores</p>
+      <h2 id="headline-heading">Track record</h2>
+      <div id="headline"><p class="muted">Loading forecasts…</p></div>
+    </section>
+
+    <section class="section" aria-labelledby="open-heading">
+      <p class="kicker">Open forecasts</p>
+      <h2 id="open-heading">Awaiting resolution</h2>
+      <table class="forecast-table" id="open-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Resolves by</th>
+            <th scope="col">Question</th>
+            <th scope="col" class="num">Forecast</th>
+            <th scope="col">Made</th>
+            <th scope="col">Brief</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="open-empty" class="muted" hidden>No open forecasts at the moment.</p>
+    </section>
+
+    <section class="section" aria-labelledby="resolved-heading">
+      <p class="kicker">Resolved forecasts</p>
+      <h2 id="resolved-heading">Results</h2>
+      <table class="forecast-table" id="resolved-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Resolved by</th>
+            <th scope="col">Question</th>
+            <th scope="col" class="num">Forecast</th>
+            <th scope="col">Outcome</th>
+            <th scope="col" class="num">Brier</th>
+            <th scope="col">Brief</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="resolved-empty" class="muted" hidden>No forecasts have resolved yet.</p>
+    </section>
+
+    <section class="section measure" aria-labelledby="method-heading">
+      <p class="kicker">Method</p>
+      <h2 id="method-heading">How the scoring works</h2>
+      <p><strong>Brier score.</strong> For each resolved forecast, take the probability I gave (as a number between 0 and 1), subtract the outcome (1 if it happened, 0 if not) and square the result. The Brier score is the average across all resolved forecasts. Lower is better: 0 is perfect, and always saying 50% scores 0.25.</p>
+      <p><strong>Hit rate.</strong> A forecast counts as a hit if I gave it more than 50% and it happened, or less than 50% and it didn't. Forecasts at exactly 50% are left out of the hit rate.</p>
+      <p>Headline scores are shown once at least 10 forecasts have resolved, since a handful of results says little about accuracy.</p>
+    </section>
+  </main>
+
+  <footer class="footband">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="mailto:samuelwilliams2502@gmail.com">samuelwilliams2502@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sam-c-williams/">LinkedIn</a></li>
+        <li><a href="files/Samuel_Williams_CV.pdf">CV (PDF)</a></li>
+      </ul>
+      <p>© 2026 Samuel Williams</p>
+    </div>
+  </footer>
+
+  <script src="js/scorecard.js"></script>
+</body>
+</html>

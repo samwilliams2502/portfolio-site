@@ -1,0 +1,13 @@
+# Private working files: never push to GitHub
+materials/
+
+# Sample forecasts are for local preview only: never publish them
+data/sample-forecasts.csv
+
+# Local tool settings
+.claude/settings.local.json
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

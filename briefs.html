@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly series | Samuel Williams</title>
+  <meta name="description" content="[Series name]: a weekly risk brief by Samuel Williams, published on Substack.">
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <a class="site-name" href="index.html">Samuel Williams</a>
+        <p class="site-subtitle">Politics &amp; International Relations, University of Bath</p>
+      </div>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="published.html">Published work</a></li>
+          <li><a href="briefs.html" aria-current="page">Weekly series</a></li>
+          <li><a href="scorecard.html">Scorecard</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="cv.html">CV &amp; contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="measure">
+      <p class="kicker">Weekly series</p>
+      <!-- SERIES NAME: replace [Series name] here and in the <title>/description above. -->
+      <h1>[Series name]</h1>
+      <p class="lede">A short weekly brief on political and regulatory risk: one development, why it matters to the organisations affected, and what to watch next.</p>
+      <p>Each brief includes at least one dated forecast with a probability. Those forecasts are tracked on the <a href="scorecard.html">forecast scorecard</a>.</p>
+      <p><a class="button" href="https://basecases.substack.com/">Read and subscribe on Substack</a></p>
+    </div>
+
+    <section class="section measure" aria-labelledby="latest-heading">
+      <p class="kicker">Latest briefs</p>
+      <h2 id="latest-heading">Recent issues</h2>
+      <!-- The list below is filled in from js/briefs.js. Add new briefs there. -->
+      <ul class="dated-list" id="brief-list"></ul>
+      <p id="brief-empty" class="muted" hidden>The first brief is coming soon. <a href="https://basecases.substack.com/">Subscribe on Substack</a> to get it when it's published.</p>
+      <noscript><p>See all briefs on <a href="https://basecases.substack.com/">Substack</a>.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="footband">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="mailto:samuelwilliams2502@gmail.com">samuelwilliams2502@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sam-c-williams/">LinkedIn</a></li>
+        <li><a href="files/Samuel_Williams_CV.pdf">CV (PDF)</a></li>
+      </ul>
+      <p>© 2026 Samuel Williams</p>
+    </div>
+  </footer>
+
+  <script src="js/briefs.js"></script>
+  <script>
+    // Shows the newest briefs first. You don't need to edit this part.
+    (function () {
+      var list = document.getElementById("brief-list");
+      var empty = document.getElementById("brief-empty");
+      var briefs = (window.BRIEFS || []).slice().sort(function (a, b) {
+        return b.date.localeCompare(a.date);
+      });
+      if (briefs.length === 0) { empty.hidden = false; return; }
+      briefs.slice(0, 12).forEach(function (b) {
+        var li = document.createElement("li");
+        var date = document.createElement("span");
+        date.className = "date";
+        date.textContent = new Date(b.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        var a = document.createElement("a");
+        a.href = b.url;
+        a.textContent = b.title;
+        li.appendChild(date);
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    })();
+  </script>
+</body>
+</html>
