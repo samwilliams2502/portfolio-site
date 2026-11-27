@@ -80,7 +80,7 @@ From then on, the site updates whenever you edit the Sheet. Google can take abou
 
 The `CNAME` file in this folder already tells GitHub the site's address is `samuelcwilliams.co.uk`. Don't delete or rename it.
 
-Do these in order. In the steps below, replace `USERNAME` with your GitHub username, written in lowercase.
+Do these in order. Your GitHub username is `samwilliams2502` and the repository is https://github.com/samwilliams2502/portfolio-site. Pages is already switched on (from the `main` branch) with the custom domain set, so step B is done. It's kept below in case you ever need to redo it.
 
 **A. Verify the domain with GitHub.** This stops anyone else from using your domain on GitHub.
 1. On github.com, click your profile picture (top right), then **Settings → Pages** in the left menu. This is your *account* settings, not the repository's.
@@ -101,11 +101,19 @@ When it's done, `https://samuelcwilliams.co.uk` shows the site. `www.samuelcwill
 
 ### DNS records
 
-Log in to your registrar and open the DNS settings for `samuelcwilliams.co.uk`. Some registrars call this "DNS management", "Manage DNS" or "Zone editor".
+The domain is registered with **Namecheap**. To find its DNS settings:
+1. Log in at https://www.namecheap.com.
+2. Click **Domain List** in the left menu.
+3. Click **Manage** next to `samuelcwilliams.co.uk`.
+4. Open the **Advanced DNS** tab. Make sure **Nameservers** on the Domain tab is set to **Namecheap BasicDNS**, which it is by default.
 
-**First, remove any existing records named `@` (sometimes shown blank or as the bare domain) or `www` that are A, AAAA, CNAME or "URL forward/redirect" records.** Registrars often add a "parking page" record, which would clash with these.
+**First, delete Namecheap's two parking records** under **Host Records**, using the bin icon next to each:
+- **CNAME Record**, host `www`, value `parkingpage.namecheap.com`
+- **URL Redirect Record**, host `@` (it may show `http://www.samuelcwilliams.co.uk/`)
 
-Then add these records. Where a field asks for TTL, leave it at the default or choose 1 hour.
+Delete any other `@` or `www` record too.
+
+Then click **Add New Record** once for each row below. Pick the type, fill in Host and Value, leave TTL on **Automatic**, and click the green tick to save.
 
 | Type  | Name / Host | Value / Points to |
 |-------|-------------|-------------------|
@@ -117,13 +125,12 @@ Then add these records. Where a field asks for TTL, leave it at the default or c
 | AAAA  | `@`         | `2606:50c0:8001::153` |
 | AAAA  | `@`         | `2606:50c0:8002::153` |
 | AAAA  | `@`         | `2606:50c0:8003::153` |
-| CNAME | `www`       | `USERNAME.github.io` |
-| TXT   | the name GitHub gives you in step A, e.g. `_github-pages-challenge-USERNAME` | the code GitHub gives you |
+| CNAME | `www`       | `samwilliams2502.github.io` |
+| TXT   | `_github-pages-challenge-samwilliams2502` | the code GitHub shows you in step A |
 
 Notes:
-- **`@`:** this means the domain itself. If your registrar won't accept `@`, leave the name blank.
-- **Name fields:** some registrars add `.samuelcwilliams.co.uk` to the end of the name automatically. In that case enter just `www` or `_github-pages-challenge-USERNAME`, not the full address.
-- **Trailing dot:** if a registrar asks for a trailing dot on the CNAME value, use `USERNAME.github.io.`
+- **`@`:** this means the domain itself.
+- **Host:** Namecheap adds `.samuelcwilliams.co.uk` to the end automatically, so type only what's in the Host column.
 - **Don't add a wildcard record** (`*`).
 
 To check your records, open https://dnschecker.org, enter `samuelcwilliams.co.uk`, choose "A" and click Search. The four `185.199.x.153` addresses should appear.
