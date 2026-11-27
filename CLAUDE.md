@@ -30,6 +30,7 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 ### Forecast data
 - Sample forecast data (`data/sample-forecasts.csv`) is for **local preview only**. `js/scorecard.js` loads it only on localhost, and the file is git-ignored.
 - Before anything is published, `FORECASTS_CSV_URL` in `js/scorecard.js` must point to the empty `data/forecasts.csv` (headers only) or to Samuel's real published Google Sheet CSV. The live site must never show sample forecasts. With no real data it must show "currently 0 resolved".
+- Live source (since Nov 2026): Samuel's published Google Sheet CSV, set in `FORECASTS_CSV_URL`. `data/forecasts.csv` stays as the empty fallback.
 - Never put sample or made-up rows into `data/forecasts.csv`.
 - CSV columns: `id, question, probability, date_made, resolve_by, outcome (1/0/blank), brief_url`.
 - Headline Brier score and hit rate appear only once 10 or more forecasts have resolved. Hit rate: a forecast above 50% that happened, or below 50% that didn't, is a hit; exactly 50% is excluded.

@@ -2,11 +2,10 @@
 // FORECAST SCORECARD
 //
 // THE ONE LINE YOU EDIT: FORECASTS_CSV_URL, just below.
-//   - Right now it points to data/forecasts.csv, which is empty (headers only),
-//     so the live site shows "currently 0 resolved".
-//   - When your Google Sheet is ready: File > Share > Publish to web >
-//     choose the sheet > "Comma-separated values (.csv)" > Publish, then paste
-//     the link between the quote marks below.
+//   - It points to Samuel's published Google Sheet (CSV). Edit the Sheet and the
+//     live site updates by itself; Google can take ~5 minutes to refresh.
+//   - Never point it at sample data. If the Sheet ever has to be disconnected,
+//     set it back to "data/forecasts.csv" (headers only).
 //
 // Sample data (data/sample-forecasts.csv) is used ONLY when the page is opened
 // on your own computer (localhost). It is never used on the published site,
@@ -15,7 +14,7 @@
 // e.g. http://localhost:8000/scorecard.html?live
 // ============================================================================
 
-var FORECASTS_CSV_URL = "data/forecasts.csv";
+var FORECASTS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5Y_abmC7riuaZLcYzYKg0w8vyIdE4vOumXQ8yl4oJ6Wn_Ko87UUwLkrvOQKyOHNSqtImt_D9gH3CA/pub?gid=3&single=true&output=csv";
 
 var SAMPLE_CSV_URL = "data/sample-forecasts.csv";
 var MIN_RESOLVED_FOR_HEADLINE = 10;
