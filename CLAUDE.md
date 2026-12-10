@@ -22,8 +22,8 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 - The home page intro, the bio and all three tool descriptions are Samuel's own words. Do not reword them; only layout fixes are allowed.
 - Never use the phrase "AI workflows", on any page, in any form.
 - The tools are: research and citation tool, revision quiz pages, placement scout. The morning briefing was removed; do not add it back.
-- Describe the Wexit pickup exactly as follows, with no stronger wording (not "cited by", "featured in", "praised by", etc.):
-  - Syndicated by RealClearWorld
+- Describe the Wexit pickup exactly as follows, with no stronger wording (not "cited by", "praised by", etc.):
+  - Featured on RealClearWorld (never "syndicated by": RealClearWorld linked to and curated the piece, it did not republish it)
   - Linked as a source in a TriplePundit article (June 2026)
   - Listed in Refdesk.ca sources alongside The Globe and Mail, CBC and The Walrus
 - Do not mention the University of Calgary anywhere on the site. It was removed by choice.
