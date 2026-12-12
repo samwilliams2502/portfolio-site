@@ -59,7 +59,7 @@ Typography (self-hosted in `/fonts`, nothing loads from external servers)
 
 Layout
 - Full-width navy header band: "Samuel Williams" in Source Serif 4, white, on the left, with the Inter subtitle "Politics & International Relations, University of Bath" beneath. Nav links in white Inter on the right. It wraps cleanly on mobile. There is a 2px gold rule along the bottom.
-- 720px reading column (`.measure`) for text. A 960px max container (`.container`) for the header, footer and scorecard tables.
+- A 1360px page frame (`.container`) for the header, content and footer, the same width as pri.samuelcwilliams.co.uk (widened Dec 2026 at Samuel's request). Sections, panels, stat grids and tables use the full frame; paragraphs and text lists keep a 72ch reading measure (`--measure`), the home intro 60ch. The header must stay pixel-identical to the scorecard site's header: change both together.
 - The featured Wexit item on the home page goes in a panel with a 3px gold left border: title, publication and date, a one-line summary, and the pickup list.
 - Scorecard: headline stats in 2–3 panels side by side, stacking on mobile, with large Inter figures and small uppercase labels. Tables use thin horizontal rules only, never vertical lines. Below 640px, tables become stacked rows so nothing scrolls sideways.
 - Thin `#D9D5CA` rules between sections, with generous white space.
