@@ -598,3 +598,42 @@ main p a.button { text-decoration: none; }
   .site-subtitle { color: var(--muted); }
   body { background: #fff; }
 }
+
+/* ---------- Home hero: intro beside a compact placement card ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 60ch) minmax(0, 520px);
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+.hero-aside { margin-top: 0.35rem; }
+.hero-card.panel { margin: 0; padding: 1rem 1.3rem 1.1rem; }
+.hero-card .kicker { margin: 0 0 0.6rem; }
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.facts li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0 0.6rem; align-items: baseline; padding: 0.2rem 0; }
+.fact-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-aside .cta { margin: 0.8rem 0 0; gap: 0.5rem; }
+.hero-aside .button { font-size: 0.85rem; padding: 0.5rem 1rem; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-aside { max-width: 60ch; margin-top: 0; }
+}
