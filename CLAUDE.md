@@ -21,7 +21,7 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 - **UK English spelling throughout** (organisation, analyse, summarise, centre, programme, colour, practise as a verb, licence as a noun). Don't change proper names, publication names, article titles or quoted text.
 - The home page intro and the bio are Samuel's own words. Do not reword them; only layout fixes are allowed. On the Tools page, paragraphs marked with a "Samuel's own wording" comment must not be reworded.
 - Never use the phrase "AI workflows", on any page, in any form.
-- The tools (Dec 2026) are: research and citation tool, Base Case story scout and forecast log, revision quiz pages, Harf (Arabic trainer), placement scout, and for Watts Wrong the operations dashboard and listing scanner. Describe them accurately and never invent figures or outcomes. The morning briefing was removed; do not add it back.
+- The tools (Dec 2026) are: PRI peril scorecard (external, https://samwilliams2502.github.io/pri-scorecard/; a peril screening tool, never call it "pricing"), research and citation tool, Base Case story scout and forecast log, revision quiz pages, Harf (Arabic trainer), placement scout, and for Watts Wrong the operations dashboard and listing scanner. Describe them accurately and never invent figures or outcomes. The morning briefing was removed; do not add it back.
 - Describe the Wexit pickup exactly as follows, with no stronger wording (not "cited by", "praised by", etc.):
   - Featured on RealClearWorld (never "syndicated by": RealClearWorld linked to and curated the piece, it did not republish it)
   - Linked as a source in a TriplePundit article (June 2026)
