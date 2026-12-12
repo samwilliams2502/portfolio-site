@@ -25,7 +25,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261212-1">
+  <link rel="stylesheet" href="css/style.css?v=20261212-2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,8 +89,13 @@
         <ul>
           <li><a href="./" aria-current="page">Home</a></li>
           <li><a href="published">Published work</a></li>
-          <li><a href="briefs">Weekly series</a></li>
-          <li><a href="scorecard">Scorecard</a></li>
+          <li class="has-sub">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-series">Weekly series<span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-sub" id="nav-series" hidden>
+              <li><a href="briefs">Base Case briefs</a></li>
+              <li><a href="scorecard">Forecast record</a></li>
+            </ul>
+          </li>
           <li><a href="https://pri.samuelcwilliams.co.uk/">PRI scorecard</a></li>
           <li><a href="tools">Tools</a></li>
           <li><a href="cv">CV &amp; contact</a></li>
@@ -172,5 +177,6 @@
   </footer>
 
   <script src="js/scorecard.js"></script>
+  <script src="js/nav.js?v=20261212-1" defer></script>
 </body>
 </html>
