@@ -11,7 +11,7 @@ You can edit any file in a plain text editor. [VS Code](https://code.visualstudi
 1. Open PowerShell in the `portfolio-site` folder. In File Explorer, open the folder, click the address bar, type `powershell` and press Enter.
 2. Run:
    ```powershell
-   python -m http.server 8000
+   python serve.py
    ```
 3. Open http://localhost:8000 in your browser.
 4. To stop it, click the PowerShell window and press `Ctrl` + `C`.
