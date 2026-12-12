@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tools | Samuel Williams</title>
-  <meta name="description" content="Three small tools Samuel Williams has built for research, study and admin: a research and citation tool, revision quiz pages and a placement scout.">
+  <meta name="description" content="Tools Samuel Williams has built for research, study, career admin and a small repair business: a citation tool, a weekly story scout, exam practice tests, an Arabic trainer, a placement scout and a business dashboard.">
   <link rel="canonical" href="https://samuelcwilliams.co.uk/tools.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Samuel Williams">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Tools | Samuel Williams">
-  <meta property="og:description" content="Three small tools Samuel Williams has built for research, study and admin: a research and citation tool, revision quiz pages and a placement scout.">
+  <meta property="og:description" content="Tools Samuel Williams has built for research, study, career admin and a small repair business: a citation tool, a weekly story scout, exam practice tests, an Arabic trainer, a placement scout and a business dashboard.">
   <meta property="og:url" content="https://samuelcwilliams.co.uk/tools.html">
   <meta property="og:image" content="https://samuelcwilliams.co.uk/images/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Samuel Williams: political and regulatory risk analysis, University of Bath">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tools | Samuel Williams">
-  <meta name="twitter:description" content="Three small tools Samuel Williams has built for research, study and admin: a research and citation tool, revision quiz pages and a placement scout.">
+  <meta name="twitter:description" content="Tools Samuel Williams has built for research, study, career admin and a small repair business: a citation tool, a weekly story scout, exam practice tests, an Arabic trainer, a placement scout and a business dashboard.">
   <meta name="twitter:image" content="https://samuelcwilliams.co.uk/images/og-card.png">
   <meta name="twitter:image:alt" content="Samuel Williams: political and regulatory risk analysis, University of Bath">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,26 +48,76 @@
     <div class="measure">
       <p class="kicker">Tools I've built</p>
       <h1>Tools</h1>
-      <p class="lede">Small tools I've built to automate parts of my research and admin.</p>
+      <p class="lede">Tools I've built with Claude and Claude Code to take the repetitive work out of my research, study and admin. Each one finds, checks and sorts; the decisions stay with me.</p>
     </div>
 
-    <section class="section measure">
+    <section class="section measure" aria-labelledby="research-heading">
+      <h2 class="kicker" id="research-heading">Research and writing</h2>
+
       <article class="entry">
-        <h2>Research and citation tool</h2>
-        <!-- Samuel's own wording. -->
+        <h3>Research and citation tool</h3>
+        <p class="meta">Claude skill · Word document output · Bath Harvard referencing</p>
+        <!-- First paragraph is Samuel's own wording. -->
         <p>Given a research question, it searches the academic literature, pulls out the key points, writes detailed summaries and produces full citations in Bath Harvard style. It also tells me exactly what to check myself, so the decision to use a source always stays with me.</p>
+        <p>The results come back as a Word document: bullet-point summaries for each source, a full reference and a link to the original where one is available, so I can go straight to the paper and read the parts that matter.</p>
       </article>
 
       <article class="entry">
-        <h2>Revision quiz pages</h2>
-        <!-- Samuel's own wording. -->
+        <h3>Base Case story scout and forecast log</h3>
+        <p class="meta">Weekly scheduled task · Google Sheets · live scorecard on this site</p>
+        <p>Every Monday morning a scheduled task sends three candidate stories to my phone for that week's <a href="briefs.html">Base Case</a> brief: two from my core areas (sovereignty and separatism, regulatory fragmentation, and European security and hybrid threats) and one open pick. It prefers wire services and official statements, confirms each fact against the source article, and reads my forecast log so it doesn't suggest something I've covered in the last four issues.</p>
+        <p>Each candidate comes with a named type of client, the "so what" for them, and a yes/no forecast question that will resolve within two months. The scout never drafts any of the brief: I pick a story and write it myself against the clock.</p>
+        <p>Every forecast I publish goes into a Google Sheet. Its public tab feeds the <a href="scorecard.html">Scorecard</a> page directly, which works out my hit rate and Brier score once ten forecasts have resolved, so nothing on it is typed in by hand.</p>
+      </article>
+    </section>
+
+    <section class="section measure" aria-labelledby="study-heading">
+      <h2 class="kicker" id="study-heading">Study</h2>
+
+      <article class="entry">
+        <h3>Revision quiz pages</h3>
+        <p class="meta">Interactive web pages · built per module</p>
+        <!-- First paragraph is Samuel's own wording. -->
         <p>Interactive pages built around my module content that test me on it, which I use for exam revision.</p>
+        <p>For multiple-choice exams I build each one from my lecture notes, slides and readings, and copy the real test's marking, including partial credit and penalties for wrong answers on "select all that apply" questions. Every question is tagged by week and explains why each wrong option fails, so I can see which topics are costing me marks. My Research Methods question bank reached about 175 questions, and I scored 73 in the exam against a class average of 62.9.</p>
       </article>
 
       <article class="entry">
-        <h2>Placement scout</h2>
+        <h3>Harf: Arabic trainer</h3>
+        <p class="meta">Installable web app · works offline · <a href="https://samwilliams2502.github.io/harf-arabic/">open the app</a></p>
+        <p>An app I built to teach myself Arabic, covering the alphabet, vowels, vocabulary and basic grammar, with recorded pronunciation for letters and common words. It installs on my phone and laptop like a normal app and works without a connection.</p>
+        <p>Words are taught in order of how often they're actually used, ranked by combining two large Modern Standard Arabic frequency sources, and reviews are spaced so that words I get wrong come back sooner. Progress syncs between devices, and one reminder arrives each day, skipped if I've already studied.</p>
+      </article>
+    </section>
+
+    <section class="section measure" aria-labelledby="career-heading">
+      <h2 class="kicker" id="career-heading">Career admin</h2>
+
+      <article class="entry">
+        <h3>Placement scout</h3>
+        <p class="meta">Two daily scheduled tasks · application tracker in Google Sheets · phone summary</p>
         <!-- Samuel's own wording. -->
         <p>Two scheduled tasks that run my placement search every morning, even with my laptop off. One searches job boards and employer careers pages for new placements, checks each listing is still open against three separate sources, and adds suitable roles to my application tracker. The other checks the roles already on my tracker for closures and changed deadlines, flags anything due within a week, and compares my inbox against the tracker so no rejection or interview invite goes unrecorded. A summary arrives on my phone each morning. It only finds, checks and sorts: it never applies, emails anyone or changes anything I've entered.</p>
+        <p>Anything it adds stays highlighted on the tracker until I've checked the listing myself.</p>
+      </article>
+    </section>
+
+    <section class="section measure" aria-labelledby="business-heading">
+      <h2 class="kicker" id="business-heading">Side business</h2>
+      <p><a href="https://samwilliams2502.github.io/watts-wrong/">Watts Wrong</a> is a small business I run with a friend in Bath: we buy broken electronics, repair them and resell them. I built the tools behind it.</p>
+
+      <article class="entry">
+        <h3>Operations dashboard</h3>
+        <p class="meta">Private staff website · Google Sheets and Drive · Cloudflare</p>
+        <p>A private staff site that reads our project spreadsheet every hour and shows live profit, profit by month, costs and a full ledger. Adding a project from the dashboard writes it to the spreadsheet and sets up its Google Drive folder, bill of materials and notes from templates.</p>
+        <p>Before we buy anything, a deal checker gives the most we should pay and the expected profit, alongside a risk register. Staff sign in through Cloudflare Access, every request is checked on the server, and customer details are kept out of the data by rule. We also keep written procedures, forms and a process for logging and fixing mistakes, as a simple quality system.</p>
+      </article>
+
+      <article class="entry">
+        <h3>Listing scanner</h3>
+        <p class="meta">Python · runs every three hours on GitHub Actions · phone alerts</p>
+        <p>It searches eBay and Facebook Marketplace alerts for broken speakers listed for collection near Bath. Each new local listing arrives on my phone with a rough repair estimate and, where possible, what a working one is listed for. Finds from elsewhere in the UK come as one summary per run, ranked by worst-case profit.</p>
+        <p>Every listing is saved to a database, so we can mark what we bought or rejected and see which searches actually turn up deals.</p>
       </article>
     </section>
   </main>
