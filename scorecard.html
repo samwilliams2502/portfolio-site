@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20261212-1">
+  <link rel="stylesheet" href="css/style.css?v=20261212-2">
 </head>
 <body>
   <header class="masthead">
@@ -39,8 +39,13 @@
         <ul>
           <li><a href="./">Home</a></li>
           <li><a href="published">Published work</a></li>
-          <li><a href="briefs">Weekly series</a></li>
-          <li><a href="scorecard" aria-current="page">Scorecard</a></li>
+          <li class="has-sub">
+            <button type="button" class="nav-toggle current" aria-expanded="false" aria-controls="nav-series">Weekly series<span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-sub" id="nav-series" hidden>
+              <li><a href="briefs">Base Case briefs</a></li>
+              <li><a href="scorecard" aria-current="page">Forecast record</a></li>
+            </ul>
+          </li>
           <li><a href="https://pri.samuelcwilliams.co.uk/">PRI scorecard</a></li>
           <li><a href="tools">Tools</a></li>
           <li><a href="cv">CV &amp; contact</a></li>
@@ -51,8 +56,8 @@
 
   <main class="container">
     <div class="measure">
-      <p class="kicker">Forecast record</p>
-      <h1>Forecast scorecard</h1>
+      <p class="kicker">Weekly series</p>
+      <h1>Forecast record</h1>
       <p class="lede">Every forecast I make in <a href="briefs">Base Case</a>, my weekly brief, is recorded here with its probability and the date it resolves, then scored once the outcome is known.</p>
 
       <div id="sample-banner" class="notice sample" hidden>
@@ -136,5 +141,6 @@
   </footer>
 
   <script src="js/scorecard.js"></script>
+  <script src="js/nav.js?v=20261212-1" defer></script>
 </body>
 </html>
