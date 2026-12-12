@@ -21,7 +21,7 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 - **UK English spelling throughout** (organisation, analyse, summarise, centre, programme, colour, practise as a verb, licence as a noun). Don't change proper names, publication names, article titles or quoted text.
 - The home page intro and the bio are Samuel's own words. Do not reword them; only layout fixes are allowed. On the Tools page, paragraphs marked with a "Samuel's own wording" comment must not be reworded.
 - Never use the phrase "AI workflows", on any page, in any form.
-- The tools (Dec 2026) are: PRI peril scorecard (external, https://samwilliams2502.github.io/pri-scorecard/; a peril screening tool, never call it "pricing"), research and citation tool, Base Case story scout and forecast log, revision quiz pages, Harf (Arabic trainer), placement scout, and for Watts Wrong the operations dashboard and listing scanner. Describe them accurately and never invent figures or outcomes. The morning briefing was removed; do not add it back.
+- The tools (Dec 2026) are: PRI peril scorecard (external, https://pri.samuelcwilliams.co.uk/; a peril screening tool, never call it "pricing"), research and citation tool, Base Case story scout and forecast log, revision quiz pages, Harf (Arabic trainer), placement scout, and for Watts Wrong the operations dashboard and listing scanner. Describe them accurately and never invent figures or outcomes. The morning briefing was removed; do not add it back.
 - Describe the Wexit pickup exactly as follows, with no stronger wording (not "cited by", "praised by", etc.):
   - Featured on RealClearWorld (never "syndicated by": RealClearWorld linked to and curated the piece, it did not republish it)
   - Linked as a source in a TriplePundit article (June 2026)
@@ -76,7 +76,7 @@ General
 - Plain HTML, CSS and JavaScript only. No frameworks, libraries, package managers or build steps.
 - Hosted on GitHub Pages from the repository root. All links are relative. `_config.yml` stops Pages from publishing CLAUDE.md, README.md and .claude/.
 - Custom domain: **samuelcwilliams.co.uk** (apex is the main address; www redirects to it via GitHub Pages). The `CNAME` file in the root must contain exactly `samuelcwilliams.co.uk`. Never delete it, rename it or add it to `_config.yml` exclude or `.gitignore`. DNS setup steps are in README.md.
-- One stylesheet: `css/style.css`. The header band and footer band are repeated in each page, so change them in all six pages together.
+- One stylesheet: `css/style.css`, linked as `css/style.css?v=YYYYMMDD-N` in all six pages. Bump that version in every page whenever the CSS changes, or returning visitors keep the old cached file for a while. The header band and footer band are repeated in each page, so change them in all six pages together.
 
 ## Layout
 - `index.html`: home (intro, featured Wexit panel, scorecard link, bio)
