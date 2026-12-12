@@ -5,3 +5,4 @@ exclude:
   - .claude
   - materials
   - data/sample-forecasts.csv
+  - serve.py

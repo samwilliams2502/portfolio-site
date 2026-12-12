@@ -74,7 +74,8 @@ General
 
 ### Tech
 - Plain HTML, CSS and JavaScript only. No frameworks, libraries, package managers or build steps.
-- Hosted on GitHub Pages from the repository root. All links are relative. `_config.yml` stops Pages from publishing CLAUDE.md, README.md and .claude/.
+- Hosted on GitHub Pages from the repository root. All links are relative.
+- Clean URLs (Dec 2026): internal links, canonical/og URLs and `sitemap.xml` use pages without `.html` (`published`, `briefs`, `scorecard`, `tools`, `cv`, and `./` for home). The files keep their `.html` names, so old `.html` links on CVs and elsewhere still work. Never link with `.html` again. `_config.yml` stops Pages from publishing CLAUDE.md, README.md and .claude/.
 - Custom domain: **samuelcwilliams.co.uk** (apex is the main address; www redirects to it via GitHub Pages). The `CNAME` file in the root must contain exactly `samuelcwilliams.co.uk`. Never delete it, rename it or add it to `_config.yml` exclude or `.gitignore`. DNS setup steps are in README.md.
 - One stylesheet: `css/style.css`, linked as `css/style.css?v=YYYYMMDD-N` in all six pages. Bump that version in every page whenever the CSS changes, or returning visitors keep the old cached file for a while. The header band and footer band are repeated in each page, so change them in all six pages together.
 
@@ -87,7 +88,7 @@ General
 - `sitemap.xml` and `robots.txt`: for Google Search Console. If a page is added, removed or renamed, update `sitemap.xml` too and bump its `lastmod` dates.
 
 ## Local preview
-`python -m http.server 8000` from the project root, then open http://localhost:8000. Add `?live` to scorecard.html to preview the live (non-sample) state.
+`python serve.py` from the project root, then open http://localhost:8000. (`serve.py` is a small local server that, like GitHub Pages, serves `/published` from `published.html`; plain `python -m http.server` would 404 on the clean links.) Add `?live` to scorecard.html to preview the live (non-sample) state.
 
 ## Checks before finishing any change
 - The only email is samuelwilliams2502@gmail.com, and there is no Bath address.
