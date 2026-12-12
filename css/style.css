@@ -40,8 +40,8 @@
   --line: #d9d5ca;        /* panel borders and section rules */
   --link-line: #a8a49a;   /* faint underline on links in running text */
   --muted: #565d6b;       /* dates and secondary text */
-  --measure: 720px;       /* reading column */
-  --container: 960px;     /* header, footer, scorecard tables */
+  --measure: 72ch;        /* reading measure for paragraphs and lists */
+  --container: 1360px;    /* page frame: header, content, footer (same as pri.samuelcwilliams.co.uk) */
   --serif: "Source Serif 4", Charter, Georgia, "Times New Roman", serif;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
@@ -67,7 +67,13 @@ body {
   padding: 0 1.5rem;
 }
 
-.measure { max-width: var(--measure); }
+/* Sections use the full page frame; running text keeps a comfortable measure */
+.measure { max-width: none; }
+main p,
+main ul.plain,
+main .pickup ul,
+main .dated-list { max-width: var(--measure); }
+main .lede { max-width: 60ch; }
 
 .visually-hidden {
   position: absolute;
