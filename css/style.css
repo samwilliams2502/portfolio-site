@@ -54,8 +54,8 @@
 
 /* Dark mode: follows the visitor's system setting. Only the palette changes;
    the navy bands and gold accent stay. Screen only, so printing stays light. */
-@media screen and (prefers-color-scheme: dark) {
-  :root {
+@media screen {
+  :root[data-theme="dark"] {
     --bg: #12161d;          /* deep charcoal page */
     --text: #dad7cf;        /* warm light grey body text */
     --navy: #ece6d6;        /* headings and links become warm cream */
@@ -663,3 +663,26 @@ main p a.button { text-decoration: none; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-aside { max-width: 60ch; margin-top: 0; }
 }
+
+/* Dark mode switch: small sun/moon icon at the end of the header nav. Same
+   markup and CSS on samuelcwilliams.co.uk and pri.samuelcwilliams.co.uk. */
+.theme-toggle {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
+.theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.theme-toggle svg { display: inline-block; vertical-align: -0.2em; }
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
+.theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media print { .theme-item { display: none; } }
