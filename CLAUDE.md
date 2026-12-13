@@ -51,7 +51,7 @@ Colours
 - Links: navy. Links in running text (paragraphs and lists in `main`) have a 1px underline in muted `#A8A49A` that turns navy on hover. Do not make them semibold. Other links (headings, nav, footer, tables) are underlined on hover only.
 
 Dark mode (Dec 2026, Sam's request)
-- Follows the visitor's system setting via `@media screen and (prefers-color-scheme: dark)` in `css/style.css`. No toggle. Print stays light.
+- Starts in the visitor's system setting; a small sun/moon switch at the end of the header nav overrides it. A one-line script in each page's `<head>` sets `data-theme` on `<html>` before the page draws (copy it into any new page); `js/nav.js` handles the switch and saves the choice in a `theme` cookie on `.samuelcwilliams.co.uk`, so it carries across both sites. Dark colours live in `@media screen { :root[data-theme="dark"] { … } }` in `css/style.css`, so print stays light. Without JavaScript the site shows light.
 - Palette swap only: page `#12161D`, text `#DAD7CF`, headings and links warm cream `#ECE6D6` (the `--navy` variable), gold lifted to `#C39A4E`, panels `#1A1F28`, rules `#2D3440`, muted `#9BA2AE`. Header and footer bands stay navy `#14213D` (`--band`). Primary button turns cream with dark text.
 - Use the variables for any new colour so it works in both modes, and check changes in light and dark. The scorecard site has a matching dark theme: change both together.
 
