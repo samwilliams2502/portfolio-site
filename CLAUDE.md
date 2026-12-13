@@ -50,6 +50,11 @@ Colours
 - Section rules: 1px `#D9D5CA`
 - Links: navy. Links in running text (paragraphs and lists in `main`) have a 1px underline in muted `#A8A49A` that turns navy on hover. Do not make them semibold. Other links (headings, nav, footer, tables) are underlined on hover only.
 
+Dark mode (Dec 2026, Sam's request)
+- Follows the visitor's system setting via `@media screen and (prefers-color-scheme: dark)` in `css/style.css`. No toggle. Print stays light.
+- Palette swap only: page `#12161D`, text `#DAD7CF`, headings and links warm cream `#ECE6D6` (the `--navy` variable), gold lifted to `#C39A4E`, panels `#1A1F28`, rules `#2D3440`, muted `#9BA2AE`. Header and footer bands stay navy `#14213D` (`--band`). Primary button turns cream with dark text.
+- Use the variables for any new colour so it works in both modes, and check changes in light and dark. The scorecard site has a matching dark theme: change both together.
+
 Typography (self-hosted in `/fonts`, nothing loads from external servers)
 - Headings and body: **Source Serif 4** (`fonts/source-serif-4-latin-wght-*.woff2`)
 - Navigation, small labels, dates, table headers and stat figures: **Inter** (`fonts/inter-latin-wght-normal.woff2`)
@@ -66,7 +71,7 @@ Layout
 - Full-width navy footer band: email, LinkedIn and CV link in small white Inter.
 
 Keep out
-- No images, maps, globes, gradients, shadows heavier than a hairline, rounded "app-style" cards, animations/transitions or dark mode.
+- No images, maps, globes, gradients, shadows heavier than a hairline, rounded "app-style" cards or animations/transitions.
 
 General
 - Must work well on mobile. Check every change at phone width (about 375px) for sideways scrolling.

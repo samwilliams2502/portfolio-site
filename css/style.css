@@ -2,7 +2,8 @@
    Sam Williams: site stylesheet
    One file for the whole site. Colours, fonts and widths are set once, below.
    Style: risk consultancy research publication. No images, gradients,
-   heavy shadows, rounded cards, animations or dark mode.
+   heavy shadows, rounded cards or animations. Dark mode follows the
+   visitor's system setting (palette swap only, see the end of :root).
    ========================================================================== */
 
 /* ---------- Self-hosted fonts (files in /fonts, SIL Open Font License) ---------- */
@@ -34,7 +35,11 @@
 :root {
   --bg: #f2efe7;          /* warm off-white page */
   --text: #1e2430;        /* body text */
-  --navy: #14213d;        /* primary: header/footer bands, headings, links */
+  --navy: #14213d;        /* primary: headings, links (light text in dark mode) */
+  --band: #14213d;        /* header/footer bands and dropdown: navy in both modes */
+  --button-bg: #14213d;   /* primary button */
+  --button-text: #fff;
+  --button-hover: #0c1528;
   --gold: #a8823a;        /* accent: kickers, thin rules, active nav. Never large areas */
   --panel: #eceae3;       /* featured items, scorecard stats */
   --line: #d9d5ca;        /* panel borders and section rules */
@@ -44,6 +49,26 @@
   --container: 1360px;    /* page frame: header, content, footer (same as pri.samuelcwilliams.co.uk) */
   --serif: "Source Serif 4", Charter, Georgia, "Times New Roman", serif;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark mode: follows the visitor's system setting. Only the palette changes;
+   the navy bands and gold accent stay. Screen only, so printing stays light. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161d;          /* deep charcoal page */
+    --text: #dad7cf;        /* warm light grey body text */
+    --navy: #ece6d6;        /* headings and links become warm cream */
+    --gold: #c39a4e;        /* gold lifted slightly so kickers read on dark */
+    --panel: #1a1f28;
+    --line: #2d3440;
+    --link-line: #5d6370;
+    --muted: #9ba2ae;
+    --button-bg: #ece6d6;
+    --button-text: #12161d;
+    --button-hover: #fff;
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -86,7 +111,7 @@ main .lede { max-width: 60ch; }
 /* ---------- Header band ---------- */
 
 .masthead {
-  background: var(--navy);
+  background: var(--band);
   border-bottom: 2px solid var(--gold);
   color: #fff;
 }
@@ -178,7 +203,7 @@ main .lede { max-width: 60ch; }
   margin: 0.45rem 0 0;
   padding: 0.5rem 0.9rem;
   list-style: none;
-  background: var(--navy);
+  background: var(--band);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-top: 2px solid var(--gold);
 }
@@ -452,9 +477,9 @@ ul.plain li { margin-bottom: 0.5rem; }
 .button {
   display: inline-block;
   padding: 0.65rem 1.2rem;
-  background: var(--navy);
-  border: 1px solid var(--navy);
-  color: #fff;
+  background: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  color: var(--button-text);
   font-family: var(--sans);
   font-size: 0.9rem;
   font-weight: 600;
@@ -462,7 +487,7 @@ ul.plain li { margin-bottom: 0.5rem; }
 }
 
 main p a.button { text-decoration: none; }
-.button:hover { background: #0c1528; text-decoration: none; }
+.button:hover { background: var(--button-hover); border-color: var(--button-hover); text-decoration: none; }
 
 .button-secondary {
   background: transparent;
@@ -528,7 +553,7 @@ main p a.button { text-decoration: none; }
 /* ---------- Footer band ---------- */
 
 .footband {
-  background: var(--navy);
+  background: var(--band);
   color: rgba(255, 255, 255, 0.78);
   font-family: var(--sans);
   font-size: 0.8rem;
