@@ -84,6 +84,13 @@ General
 - Custom domain: **samuelcwilliams.co.uk** (apex is the main address; www redirects to it via GitHub Pages). The `CNAME` file in the root must contain exactly `samuelcwilliams.co.uk`. Never delete it, rename it or add it to `_config.yml` exclude or `.gitignore`. DNS setup steps are in README.md.
 - One stylesheet: `css/style.css`, linked as `css/style.css?v=YYYYMMDD-N` in all six pages. Bump that version in every page whenever the CSS changes, or returning visitors keep the old cached file for a while. The header band and footer band are repeated in each page, so change them in all six pages together.
 
+## PRI scorecard: hidden (Dec 2026)
+Samuel asked to hide the PRI scorecard until its write-up is finished. The subdomain (pri.samuelcwilliams.co.uk) stays live and attached; only the links to it from this site are hidden. Don't link to it, mention it or add it back until Samuel asks. To restore:
+1. Remove the `<!-- PRI-HIDDEN ... -->` comment wrappers (nav link in all six pages; the "Built" fact and the Country risk section in `index.html`; the Country risk section in `tools.html`). Search the files for `PRI-HIDDEN`.
+2. Swap `images/og-card-with-pri.png` back to `images/og-card.png`.
+3. Put back "the PRI peril scorecard, " in the og/twitter image alt text on all six pages, and in the `tools.html` meta descriptions put back "country risk, " and "a political risk insurance peril scorecard, ".
+4. Restore the nav link on the scorecard site too if it was hidden there.
+
 ## Layout
 - `index.html`: home (intro, featured Wexit panel, scorecard link, bio)
 - `published.html`, `briefs.html`, `scorecard.html`, `tools.html`, `cv.html`
