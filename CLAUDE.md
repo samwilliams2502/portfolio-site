@@ -4,6 +4,8 @@ Personal portfolio site for Samuel Williams, a second-year Politics & IR student
 
 Samuel is a beginner. When something needs doing by hand, explain it in plain, numbered steps.
 
+Publishing (Dec 2026, Samuel's request): push and merge site changes yourself once the checks below pass. Open a PR, then merge it; don't wait for Samuel to merge.
+
 ## Hard rules
 
 ### Contact and personal details
@@ -21,7 +23,7 @@ Samuel is a beginner. When something needs doing by hand, explain it in plain, n
 - **UK English spelling throughout** (organisation, analyse, summarise, centre, programme, colour, practise as a verb, licence as a noun). Don't change proper names, publication names, article titles or quoted text.
 - The home page intro and the bio are Samuel's own words. Do not reword them; only layout fixes are allowed. On the Tools page, paragraphs marked with a "Samuel's own wording" comment must not be reworded.
 - Never use the phrase "AI workflows", on any page, in any form.
-- The tools (Dec 2026) are: PRI peril scorecard (external, https://pri.samuelcwilliams.co.uk/; a peril screening tool, never call it "pricing"), research and citation tool, Base Case story scout and forecast log, revision quiz pages, Harf (Arabic trainer), placement scout, and for Watts Wrong the operations dashboard and listing scanner. Describe them accurately and never invent figures or outcomes. The morning briefing was removed; do not add it back.
+- The Tools page is now **AI-powered projects** (`tools.html`, still at the `tools` URL; nav label "AI projects"). Its content comes from Samuel's own list (Dec 2026), grouped as: Career and portfolio (this website, PRI peril scorecard, Base Case, placement scanners), Client work (European PE Deal Alert and European PE Litigation Alert for MacTavish, SEO for sallykillick.co.uk), Uni and learning (academic research tool, revision quiz pages, Harf), Watts Wrong (public website, internal operations site, sourcing automation, Android hub) and For fun (Now Playing). Keep each entry short: title, one meta line, one or two sentences. Unfinished projects carry "(Ongoing)" after the title, explained by a one-line note under the page intro. Describe them accurately and never invent figures or outcomes. The PRI scorecard is a peril screening tool; never call it "pricing". The morning briefing was removed; do not add it back.
 - Describe the Wexit pickup exactly as follows, with no stronger wording (not "cited by", "praised by", etc.):
   - Featured on RealClearWorld (never "syndicated by": RealClearWorld linked to and curated the piece, it did not republish it)
   - Linked as a source in a TriplePundit article (June 2026)
@@ -63,7 +65,7 @@ Typography (self-hosted in `/fonts`, nothing loads from external servers)
 - Tabular figures for all numbers in the scorecard.
 
 Layout
-- Full-width navy header band: "Samuel Williams" in Source Serif 4, white, on the left, with the Inter subtitle "Politics & International Relations, University of Bath" beneath. Nav links in white Inter on the right. It wraps cleanly on mobile. Nav order: Home, Published work, Weekly series ▾ (dropdown: Base Case briefs → `briefs`, Forecast record → `scorecard`), PRI scorecard, Tools, CV & contact. The dropdown is a button driven by `js/nav.js` (click/tap, Esc, outside click; opens in place on phones); the same markup, CSS and script are on the scorecard site. There is a 2px gold rule along the bottom.
+- Full-width navy header band: "Samuel Williams" in Source Serif 4, white, on the left, with the Inter subtitle "Politics & International Relations, University of Bath" beneath. Nav links in white Inter on the right. It wraps cleanly on mobile. Nav order: Home, Published work, Weekly series ▾ (dropdown: Base Case briefs → `briefs`, Forecast record → `scorecard`), PRI scorecard (hidden for now, see below), AI projects, CV & contact. The dropdown is a button driven by `js/nav.js` (click/tap, Esc, outside click; opens in place on phones); the same markup, CSS and script are on the scorecard site. There is a 2px gold rule along the bottom.
 - A 1360px page frame (`.container`) for the header, content and footer, the same width as pri.samuelcwilliams.co.uk (widened Dec 2026 at Samuel's request). Sections, panels, stat grids and tables use the full frame; paragraphs and text lists keep a 72ch reading measure (`--measure`), the home intro 60ch. The header must stay pixel-identical to the scorecard site's header: change both together.
 - The featured Wexit item on the home page goes in a panel with a 3px gold left border: title, publication and date, a one-line summary, and the pickup list.
 - Scorecard: headline stats in 2–3 panels side by side, stacking on mobile, with large Inter figures and small uppercase labels. Tables use thin horizontal rules only, never vertical lines. Below 640px, tables become stacked rows so nothing scrolls sideways.
@@ -85,8 +87,8 @@ General
 - One stylesheet: `css/style.css`, linked as `css/style.css?v=YYYYMMDD-N` in all six pages. Bump that version in every page whenever the CSS changes, or returning visitors keep the old cached file for a while. The header band and footer band are repeated in each page, so change them in all six pages together.
 
 ## PRI scorecard: hidden (Dec 2026)
-Samuel asked to hide the PRI scorecard until its write-up is finished. The subdomain (pri.samuelcwilliams.co.uk) stays live and attached; only the links to it from this site are hidden. Don't link to it, mention it or add it back until Samuel asks. To restore:
-1. Remove the `<!-- PRI-HIDDEN ... -->` comment wrappers (nav link in all six pages; the "Built" fact and the Country risk section in `index.html`; the Country risk section in `tools.html`). Search the files for `PRI-HIDDEN`.
+Samuel asked to hide the PRI scorecard until its write-up is finished. The subdomain (pri.samuelcwilliams.co.uk) stays live and attached; only the links to it from this site are hidden. The one exception: the AI-powered projects page lists it as "PRI peril scorecard (Ongoing)" with a link to its GitHub repo only. Don't link to the subdomain until Samuel asks. To restore:
+1. Remove the `<!-- PRI-HIDDEN ... -->` comment wrappers (nav link in all six pages; the "Built" fact and the Country risk section in `index.html`; the "open the scorecard" link in `tools.html`). Search the files for `PRI-HIDDEN`.
 2. Swap `images/og-card-with-pri.png` back to `images/og-card.png`.
 3. Put back "the PRI peril scorecard, " in the og/twitter image alt text on all six pages, and in the `tools.html` meta descriptions put back "country risk, " and "a political risk insurance peril scorecard, ".
 4. Restore the nav link on the scorecard site too if it was hidden there.
